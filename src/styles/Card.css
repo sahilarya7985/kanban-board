@@ -1,0 +1,150 @@
+/* Card Styles */
+.card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: move;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  user-select: none;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+  border-color: #667eea;
+}
+
+.card.dragging {
+  opacity: 0.5;
+  background: #f5f5f5;
+  transform: rotate(5deg);
+}
+
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #333;
+  word-wrap: break-word;
+  word-break: break-word;
+  flex: 1;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  line-height: 1.4;
+}
+
+.card-title:hover {
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+}
+
+.card-delete-btn {
+  background: transparent;
+  border: none;
+  color: #999;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.card-delete-btn:hover {
+  background: #ff4444;
+  color: white;
+  transform: scale(1.1);
+}
+
+.card-input {
+  width: 100%;
+  border: 2px solid #667eea;
+  border-radius: 4px;
+  padding: 0.5rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.card-input:focus {
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+  border-color: #764ba2;
+}
+
+/* Animation for new cards */
+.card {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .card {
+    padding: 0.8rem;
+    min-height: 55px;
+  }
+
+  .card-title {
+    font-size: 0.9rem;
+  }
+
+  .card-delete-btn {
+    width: 22px;
+    height: 22px;
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 0.6rem;
+    min-height: 50px;
+  }
+
+  .card-title {
+    font-size: 0.85rem;
+  }
+
+  .card-delete-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 1.1rem;
+  }
+
+  .card-input {
+    padding: 0.4rem;
+    font-size: 0.85rem;
+  }
+}
